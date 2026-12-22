@@ -1,0 +1,98 @@
+{
+  "jurisdiction": "India",
+  "state": "Tamil Nadu",
+  "district": "Example District",
+  "police_station": "Training Unit",
+  "fir_or_complaint_reference": "DEMO-CYBER-001",
+  "incident_date_start": "2026-12-18T09:00:00+05:30",
+  "incident_date_end": "2026-12-18T10:30:00+05:30",
+  "report_classification": "public_demo",
+  "complaint_summary": "Fictional training complaint. A complainant reports receiving a message that appeared to impersonate a bank. No payment or sender identity has been independently verified.",
+  "incident_narrative": "The complainant states that a message contained a link and requested account verification. The original message headers, provider records and transaction confirmation have not yet been supplied.",
+  "parties": [
+    {
+      "role": "complainant",
+      "display_name": "DEMO COMPLAINANT",
+      "identifier_masked": "XXXXXX1234",
+      "verification_status": "not_checked",
+      "notes": "Fictional training identity."
+    }
+  ],
+  "findings": [
+    {
+      "title": "URL string extracted from supplied complaint",
+      "description": "A URL-like string appears in the complaint text. This does not establish that the destination is malicious or that a particular person controlled it.",
+      "classification": "observed",
+      "evidence_ids": ["EVD-DEMO-001"],
+      "method": "Deterministic text pattern extraction",
+      "confidence_label": "not_assessed",
+      "limitations": ["No live URL lookup performed.", "No subscriber or account ownership verified."]
+    }
+  ],
+  "technical_examinations": [
+    {
+      "examination_id": "EX-001",
+      "type": "text extraction",
+      "tool": "CYBERTRACE deterministic parser",
+      "result": "One URL candidate extracted.",
+      "source_evidence_ids": ["EVD-DEMO-001"],
+      "examiner": "Training examiner",
+      "limitations": ["Pattern extraction only."]
+    }
+  ],
+  "custody_events": [
+    {
+      "event_id": "COC-001",
+      "evidence_id": "EVD-DEMO-001",
+      "event": "Uploaded to local training prototype",
+      "date_time": "2026-12-22T12:00:00+05:30",
+      "from_custodian": "Training user",
+      "to_custodian": "Local prototype",
+      "purpose": "Demonstration only"
+    }
+  ],
+  "electronic_record_certificate_status": "required_review",
+  "witness_and_sources": [],
+  "timeline": [
+    {
+      "event": "Message reportedly received",
+      "timestamp": "2026-12-18T09:15:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "source_evidence_ids": ["EVD-DEMO-001"],
+      "time_status": "reported"
+    }
+  ],
+  "relationships": [],
+  "contradictions": [],
+  "investigation_gaps": [
+    "Obtain and preserve the original message and full headers through lawful procedure.",
+    "Verify any reported transaction through authorised institutional records.",
+    "Determine whether the complainant entered credentials or transferred funds."
+  ],
+  "legal_assessments": [
+    {
+      "law_id": "IT_ACT_66D",
+      "assessment_status": "insufficient_information",
+      "ingredient_assessments": [
+        {"ingredient": "Cheating", "status": "not_established", "note": "Requires evidence of deception and inducement."},
+        {"ingredient": "Personation", "status": "reported_only", "note": "The complainant says the message appeared to be from a bank."},
+        {"ingredient": "Use of computer resource or communication device", "status": "reported_only", "note": "Original message and transmission records not yet independently examined."}
+      ],
+      "supporting_evidence_ids": ["EVD-DEMO-001"],
+      "contrary_evidence_ids": [],
+      "missing_information": ["Original message source and headers", "Evidence of deception and inducement", "Provider records obtained through lawful process"],
+      "reviewer_notes": "Do not treat this as an established offence. Legal review required."
+    }
+  ],
+  "recommended_lawful_steps": [
+    "Preserve original evidence and document the acquisition context.",
+    "Request relevant records only through authorised legal process.",
+    "Have a qualified investigator and legal reviewer assess statutory ingredients."
+  ],
+  "limitations": [
+    "Fictional training data.",
+    "No attribution or guilt finding.",
+    "Legal catalogue is a limited starter list and must be checked against current official law."
+  ],
+  "human_review_status": "not_reviewed"
+}

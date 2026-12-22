@@ -1,0 +1,490 @@
+{
+  "$defs": {
+    "Finding": {
+      "properties": {
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "classification": {
+          "enum": [
+            "observed",
+            "reported",
+            "inferred",
+            "corroborated",
+            "disputed",
+            "unknown"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "confidence_label": {
+          "default": "not_assessed",
+          "enum": [
+            "not_assessed",
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Confidence Label",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "classification"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "LegalAssessment": {
+      "properties": {
+        "law_id": {
+          "title": "Law Id",
+          "type": "string"
+        },
+        "assessment_status": {
+          "enum": [
+            "potentially_applicable",
+            "insufficient_information",
+            "not_supported",
+            "legal_review_required"
+          ],
+          "title": "Assessment Status",
+          "type": "string"
+        },
+        "ingredient_assessments": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Ingredient Assessments",
+          "type": "array"
+        },
+        "supporting_evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "contrary_evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Contrary Evidence Ids",
+          "type": "array"
+        },
+        "missing_information": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Information",
+          "type": "array"
+        },
+        "reviewer_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Notes"
+        },
+        "reviewed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed By"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        }
+      },
+      "required": [
+        "law_id",
+        "assessment_status"
+      ],
+      "title": "LegalAssessment",
+      "type": "object"
+    },
+    "Party": {
+      "properties": {
+        "role": {
+          "description": "Complainant, victim, witness, account holder, suspected person etc.",
+          "title": "Role",
+          "type": "string"
+        },
+        "display_name": {
+          "default": "REDACTED",
+          "title": "Display Name",
+          "type": "string"
+        },
+        "identifier_masked": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identifier Masked"
+        },
+        "verification_status": {
+          "default": "not_checked",
+          "enum": [
+            "not_checked",
+            "unverified",
+            "verified",
+            "disputed"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "Party",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "report_title": {
+      "default": "Detailed Cybercrime Investigation Support Report",
+      "title": "Report Title",
+      "type": "string"
+    },
+    "jurisdiction": {
+      "default": "India",
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "state": {
+      "default": "Tamil Nadu",
+      "title": "State",
+      "type": "string"
+    },
+    "district": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "District"
+    },
+    "police_station": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Police Station"
+    },
+    "fir_or_complaint_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fir Or Complaint Reference"
+    },
+    "investigating_officer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Investigating Officer"
+    },
+    "incident_date_start": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Incident Date Start"
+    },
+    "incident_date_end": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Incident Date End"
+    },
+    "report_classification": {
+      "default": "restricted",
+      "enum": [
+        "public_demo",
+        "restricted",
+        "confidential"
+      ],
+      "title": "Report Classification",
+      "type": "string"
+    },
+    "complaint_summary": {
+      "default": "",
+      "title": "Complaint Summary",
+      "type": "string"
+    },
+    "incident_narrative": {
+      "default": "",
+      "title": "Incident Narrative",
+      "type": "string"
+    },
+    "parties": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Party"
+      },
+      "title": "Parties",
+      "type": "array"
+    },
+    "findings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "technical_examinations": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Technical Examinations",
+      "type": "array"
+    },
+    "custody_events": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Custody Events",
+      "type": "array"
+    },
+    "electronic_record_certificate_status": {
+      "default": "not_assessed",
+      "enum": [
+        "not_assessed",
+        "required_review",
+        "prepared_by_authorised_person",
+        "not_applicable"
+      ],
+      "title": "Electronic Record Certificate Status",
+      "type": "string"
+    },
+    "witness_and_sources": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Witness And Sources",
+      "type": "array"
+    },
+    "timeline": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Timeline",
+      "type": "array"
+    },
+    "relationships": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Relationships",
+      "type": "array"
+    },
+    "contradictions": {
+      "default": [],
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Contradictions",
+      "type": "array"
+    },
+    "investigation_gaps": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Investigation Gaps",
+      "type": "array"
+    },
+    "legal_assessments": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LegalAssessment"
+      },
+      "title": "Legal Assessments",
+      "type": "array"
+    },
+    "recommended_lawful_steps": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Recommended Lawful Steps",
+      "type": "array"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "prepared_by": {
+      "default": "CYBERTRACE AI (drafting assistant)",
+      "title": "Prepared By",
+      "type": "string"
+    },
+    "human_review_status": {
+      "default": "not_reviewed",
+      "enum": [
+        "not_reviewed",
+        "in_review",
+        "approved_for_submission",
+        "rejected"
+      ],
+      "title": "Human Review Status",
+      "type": "string"
+    },
+    "human_reviewer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Human Reviewer"
+    },
+    "approval_notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approval Notes"
+    }
+  },
+  "title": "CYBERTRACE India Cybercrime Case Report Studio — Draft Payload",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

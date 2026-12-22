@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CYBERTRACE AI | Digital Detective</title>
+<style>
+:root{--bg:#0b1421;--panel:#121f30;--panel2:#182a3e;--line:#2a4057;--text:#eaf2fa;--muted:#9eb1c5;--cyan:#5bd5e6;--teal:#4bd2ad;--amber:#f4c46b;--red:#f28b8b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(125deg,#0a1421,#102438 55%,#0b1826);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#0b1725eF;position:sticky;top:0;z-index:2}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border:1px solid #4c9cae;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:22px;background:#123347}
+h1{font-size:18px;letter-spacing:2px;margin:0}.sub{color:var(--muted);font-size:11px;letter-spacing:1.4px}
+.pill{border:1px solid #347d72;color:#82e4c8;border-radius:30px;padding:7px 12px;font-size:11px;letter-spacing:.8px}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 76px)}aside{border-right:1px solid var(--line);padding:22px 14px;background:#0d1a29}
+.navtitle{color:#6f899f;font-size:10px;letter-spacing:1.8px;margin:12px 12px}.nav{padding:11px 12px;border-radius:9px;color:#b7c7d7;margin:4px 0;cursor:pointer}.nav.active,.nav:hover{background:#1a3448;color:#7de2e9}.side-note{margin:26px 7px;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+main{padding:26px;max-width:1600px;width:100%;margin:auto}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px}.hero h2{font-size:27px;margin:5px 0}.hero p{color:var(--muted);margin:0}
+button{background:linear-gradient(110deg,#267b8d,#267f73);border:0;color:white;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:600}button.secondary{background:#20364b;border:1px solid #3a536a}button:hover{filter:brightness(1.15)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric,.panel{background:linear-gradient(145deg,#142438,#101d2d);border:1px solid var(--line);border-radius:13px;padding:17px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:25px;margin:7px 0}.metric em{font-style:normal;color:var(--teal);font-size:11px}
+.content{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:15px}.panel h3{font-size:14px;margin:0 0 14px}.muted{color:var(--muted)}.case{padding:12px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}.case.selected{border-color:var(--cyan);background:#173348}.case b{display:block}.case small{color:var(--muted)}
+input,textarea,select{width:100%;background:#0b1725;border:1px solid #344b62;color:var(--text);padding:10px;border-radius:8px;margin:5px 0 11px;font:inherit}textarea{min-height:100px;resize:vertical}label{color:#b7c7d7;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.section{margin-top:14px}.tag{display:inline-block;border:1px solid #3c586d;border-radius:20px;padding:3px 8px;color:#b8d8e2;font-size:10px;margin:3px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#9bb2c8;font-weight:500}
+.status{color:var(--amber)}.lawrow{display:flex;gap:10px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:8px;margin:7px 0}.lawrow input{width:auto;margin:3px 0}.lawrow small{display:block;color:var(--muted)}.agent{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;gap:10px}.agent span:last-child{color:var(--teal);font-size:11px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#c5d5e3;font-size:11px;background:#0a1522;padding:12px;border-radius:8px;max-height:300px;overflow:auto}
+#toast{position:fixed;bottom:20px;right:20px;background:#214a4a;border:1px solid #4bd2ad;padding:12px 16px;border-radius:9px;display:none;z-index:5}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}.grid{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}main{padding:16px}.hero{flex-direction:column}header{padding:0 16px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">⌕</div><div><h1>CYBERTRACE AI</h1><div class="sub">THE DIGITAL DETECTIVE · DETECT-12 ENGINE</div></div></div><div class="pill">● LOCAL PROTOTYPE · HUMAN-IN-THE-LOOP</div></header>
+<div class="layout"><aside>
+<div class="navtitle">INVESTIGATION WORKSPACE</div>
+<div class="nav active">◈ &nbsp; Command centre</div><div class="nav">▤ &nbsp; Case files</div><div class="nav">⌁ &nbsp; Evidence room</div><div class="nav">◎ &nbsp; Relationship graph</div><div class="nav">◷ &nbsp; Timeline reconstruction</div><div class="nav">▧ &nbsp; Investigation reports</div>
+<div class="side-note"><b style="color:#dcebf6">Detective principle</b><p>Follow evidence, not assumptions. Every lead must show its source and uncertainty.</p><span class="tag">Observe</span><span class="tag">Verify</span><span class="tag">Correlate</span></div>
+</aside>
+<main>
+<div class="hero"><div><div class="eyebrow">CYBER CRIME INVESTIGATION SUITE</div><h2>Investigation command centre</h2><p>One workspace to examine evidence, connect leads and reconstruct events.</p></div><button onclick="newCase()">＋ New investigation</button></div>
+<div class="grid">
+<div class="metric"><small>ACTIVE CASES</small><strong id="mCases">—</strong><em>Registered investigations</em></div>
+<div class="metric"><small>EVIDENCE ITEMS</small><strong id="mEvidence">—</strong><em>Files and complaint records</em></div>
+<div class="metric"><small>INDICATORS</small><strong id="mIndicators">—</strong><em>Extracted candidates</em></div>
+<div class="metric"><small>POSSIBLE LINKS</small><strong id="mLinks">—</strong><em>Require human verification</em></div>
+</div>
+<div class="content">
+<div class="panel"><h3>◈ Case intelligence</h3><div id="caseList" class="muted">Loading cases…</div></div>
+<div class="panel"><h3>⌁ Selected investigation</h3><div id="caseInfo" class="muted">Select a case to inspect its evidence.</div><div class="actions"><button id="analyseBtn" onclick="analyse()" disabled>Run DETECT-12</button><button class="secondary" onclick="downloadReport()">Export report</button></div></div>
+</div>
+<div class="content section">
+<div class="panel"><h3>▤ Evidence ingestion</h3><div class="muted">Add authorised training evidence to the selected case. Maximum 12 MB per file.</div><label>Choose file</label><input id="fileInput" type="file" accept=".txt,.pdf,.csv,.json,.png,.jpg,.jpeg,.webp"><button class="secondary" onclick="uploadEvidence()">Upload evidence</button><div id="evidenceList" class="section muted">No case selected.</div></div>
+<div class="panel"><h3>◎ DETECT-12 agent status</h3><div id="agentList" class="muted">Run an analysis to activate the agents.</div></div>
+</div>
+<div class="content section">
+<div class="panel"><h3>◷ Timeline reconstruction</h3><div id="timeline" class="muted">No analysis available.</div></div>
+<div class="panel"><h3>⌘ Relationship intelligence</h3><div id="relations" class="muted">No cross-case links detected yet.</div></div>
+</div>
+<div class="panel section"><h3>▧ Evidence verification & report audit</h3><div id="verification" class="muted">Run analysis to view verification rules.</div></div>
+<div class="panel section" id="reportStudio"><h3>⚖ CASE REPORT STUDIO · INDIA</h3><p class="muted">Create a detailed cybercrime investigation-support report. The report links evidence, findings and possible legal provisions. Human and legal review are required.</p>
+<label>Complaint summary</label><textarea id="rsSummary" placeholder="Summarise what the complainant reported. Clearly label unverified claims."></textarea>
+<label>Incident narrative</label><textarea id="rsNarrative" placeholder="Describe the alleged sequence of events, known dates, platforms and reported loss."></textarea>
+<label>Technical finding (optional)</label><textarea id="rsFinding" placeholder="Example: A URL string was extracted from evidence EVD-.... Extraction does not establish that the site is malicious."></textarea>
+<label>Evidence IDs supporting this finding (comma separated)</label><input id="rsEvidenceIds" placeholder="EVD-12345678, EVD-87654321">
+<label>Possible legal provisions — select only after reviewing the ingredients</label><div id="rsLawList" class="muted">Loading India legal library…</div>
+<label>Investigation gaps / missing information</label><textarea id="rsGaps" placeholder="What records, headers, provider responses or independent verification are still missing?"></textarea>
+<label>Recommended lawful investigative steps</label><textarea id="rsSteps" placeholder="One step per line. Include authority/approval requirements where relevant."></textarea>
+<div class="actions"><button onclick="buildCaseReport()">Generate detailed report</button><button class="secondary" onclick="downloadCasePdf()">Download PDF</button><button class="secondary" onclick="downloadCaseJson()">Download JSON</button></div><div id="rsStatus" class="muted section">No report generated.</div><pre id="rsPreview">The detailed report preview will appear here.</pre>
+<p class="muted" style="font-size:11px">Legal library is a starter catalogue, not an exhaustive or continuously updated legal database. Check official consolidated legislation, amendments, incident date, State rules and case-specific ingredients before relying on a provision.</p></div>
+<div class="panel section"><h3>DETECT-12 investigation output</h3><div id="summary" class="muted">The analysis report will appear here.</div></div>
+<p class="muted" style="font-size:11px;margin:18px 2px">Prototype notice: fictional/demo data only. Extraction is not verification. No automatic suspect attribution. Human investigator review is mandatory.</p>
+</main></div><div id="toast"></div>
+<script>
+let selected=null, lastReport=null, caseReport=null, legalLibrary=[];
+const $=id=>document.getElementById(id);
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3000)}
+async function api(url,opts={}){let r=await fetch(url,opts);let j=await r.json();if(!r.ok)throw Error(j.detail||'Request failed');return j}
+async function load(){
+ const d=await api('/api/cases');$('mCases').textContent=d.cases.length;
+ $('caseList').innerHTML=d.cases.map(c=>`<div class="case ${selected===c.id?'selected':''}" onclick="selectCase('${c.id}')"><b>${esc(c.title)}</b><small>${c.id} · ${c.status}</small></div>`).join('');
+ let total=0;for(let c of d.cases){let x=await api('/api/cases/'+c.id);total+=x.evidence.length}
+ $('mEvidence').textContent=total;
+ if(!selected&&d.cases.length)selected=d.cases[0].id;
+ if(selected)await selectCase(selected,false);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function selectCase(id,refresh=true){selected=id;let d=await api('/api/cases/'+id);$('analyseBtn').disabled=false;
+ $('caseInfo').innerHTML=`<b>${esc(d.case.title)}</b><p class="muted">${esc(d.case.id)} · ${d.case.status}</p><p>${esc(d.case.complaint.slice(0,400))}${d.case.complaint.length>400?'…':''}</p><span class="tag">${d.evidence.length} evidence item(s)</span>`;
+ $('evidenceList').innerHTML=d.evidence.map(e=>`<div class="agent"><span><b>${esc(e.filename)}</b><br><small class="muted">${e.id} · ${e.size} bytes<br>SHA-256: ${e.sha256.slice(0,24)}…</small></span><span>HASHED</span></div>`).join('')||'No evidence.';
+ lastReport=d.analysis;if(d.analysis)renderReport(d.analysis);else clearReport();
+ if(refresh)await loadListOnly();
+}
+async function loadListOnly(){const d=await api('/api/cases');$('caseList').innerHTML=d.cases.map(c=>`<div class="case ${selected===c.id?'selected':''}" onclick="selectCase('${c.id}')"><b>${esc(c.title)}</b><small>${c.id} · ${c.status}</small></div>`).join('')}
+async function newCase(){let title=prompt('Investigation title:');if(!title)return;let complaint=prompt('Enter the complaint text (fictional or authorised test data):');if(!complaint)return;try{let d=await api('/api/cases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,complaint})});selected=d.case_id;await load();toast('Investigation created.')}catch(e){toast(e.message)}}
+async function uploadEvidence(){if(!selected)return toast('Select a case first.');let f=$('fileInput').files[0];if(!f)return toast('Choose a file.');let fd=new FormData();fd.append('file',f);try{await api(`/api/cases/${selected}/evidence`,{method:'POST',body:fd});$('fileInput').value='';await selectCase(selected);toast('Evidence uploaded and hashed.')}catch(e){toast(e.message)}}
+async function analyse(){if(!selected)return;try{let r=await api(`/api/cases/${selected}/analyse`,{method:'POST'});lastReport=r;renderReport(r);toast('DETECT-12 analysis completed.')}catch(e){toast(e.message)}}
+function renderReport(r){
+ $('mIndicators').textContent=r.indicators.length;$('mLinks').textContent=r.related_cases.length;
+ $('agentList').innerHTML=r.agents.map(a=>`<div class="agent"><span>${esc(a.agent)}<br><small class="muted">${esc(a.finding)}</small></span><span>${a.status.toUpperCase()}</span></div>`).join('');
+ $('timeline').innerHTML=r.timeline.map(t=>`<div class="agent"><span><b>${esc(t.date_text)}</b><br>${esc(t.event)}</span><span class="status">${esc(t.status)}</span></div>`).join('');
+ $('relations').innerHTML=r.related_cases.length?r.related_cases.map(x=>`<div class="case"><b>${esc(x.title)}</b><small>${esc(x.case_id)}</small><p>${x.shared_indicators.map(v=>`<span class="tag">${esc(v)}</span>`).join('')}</p><small>${esc(x.interpretation)}</small></div>`).join(''):'No exact shared indicators found across other cases.';
+ $('verification').innerHTML=`<p><b>Integrity:</b> ${esc(r.verification_logic.integrity)}</p><p><b>Extraction:</b> ${esc(r.verification_logic.extraction)}</p><p><b>Corroboration:</b> ${esc(r.verification_logic.corroboration)}</p><p><b>Identity:</b> ${esc(r.verification_logic.identity)}</p><p><b>Attribution:</b> ${esc(r.verification_logic.attribution)}</p>`;
+ $('summary').innerHTML=`<p>${esc(r.executive_summary)}</p><h4>Candidate indicators</h4>${r.indicators.length?r.indicators.map(i=>`<div class="agent"><span><b>${esc(i.type)}</b><br>${esc(i.value)}<br><small class="muted">${esc(i.verification_note)}</small></span><span class="status">UNVERIFIED</span></div>`).join(''):'No indicators extracted.'}<h4>Recommended next steps</h4><ol>${r.next_steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h4>Limitations</h4><ul>${r.limitations.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+}
+function clearReport(){$('agentList').textContent='Run an analysis to activate the agents.';$('timeline').textContent='No analysis available.';$('relations').textContent='No cross-case links detected yet.';$('verification').textContent='Run analysis to view verification rules.';$('summary').textContent='The analysis report will appear here.';$('mIndicators').textContent='—';$('mLinks').textContent='—'}
+function downloadReport(){if(!selected)return toast('Select a case first.');fetch(`/api/cases/${selected}/report`).then(r=>r.json()).then(j=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:'application/json'}));a.download=`${selected}-investigation-report.json`;a.click();URL.revokeObjectURL(a.href)}).catch(()=>toast('Could not export report.'))}
+async function loadLegalLibrary(){try{let d=await api('/api/report-studio/legal-library');legalLibrary=d.laws;$('rsLawList').innerHTML=legalLibrary.map(l=>`<label class="lawrow"><input type="checkbox" value="${esc(l.law_id)}"><span><b>${esc(l.act)} · Section ${esc(l.section)} — ${esc(l.title)}</b><small>${esc(l.subject)}</small><small><b>Statutory punishment:</b> ${esc(l.punishment)}</small><small>Ingredients: ${esc(l.ingredients.join('; '))}</small></span></label>`).join('')}catch(e){$('rsLawList').textContent=e.message}}
+async function buildCaseReport(){if(!selected)return toast('Select a case first.');try{let ids=$('rsEvidenceIds').value.split(',').map(x=>x.trim()).filter(Boolean);let selectedLaws=[...document.querySelectorAll('#rsLawList input:checked')].map(x=>x.value);let findings=$('rsFinding').value.trim()?[{title:'Investigator-entered technical finding',description:$('rsFinding').value.trim(),classification:'reported',evidence_ids:ids,method:'Investigator-entered; not independently validated by this form',limitations:['Requires examiner verification and source review.']}]:[];let legal_assessments=selectedLaws.map(law_id=>({law_id,assessment_status:'legal_review_required',ingredient_assessments:legalLibrary.find(x=>x.law_id===law_id).ingredients.map(ingredient=>({ingredient,status:'not_assessed',note:'Requires case-specific legal assessment.'})),supporting_evidence_ids:ids,missing_information:['Complete statutory ingredients and incident-date applicability must be reviewed.']}));let payload={jurisdiction:'India',state:'Tamil Nadu',complaint_summary:$('rsSummary').value,incident_narrative:$('rsNarrative').value,findings,timeline:[],relationships:[],contradictions:[],investigation_gaps:$('rsGaps').value.split('\n').map(x=>x.trim()).filter(Boolean),legal_assessments,recommended_lawful_steps:$('rsSteps').value.split('\n').map(x=>x.trim()).filter(Boolean),limitations:['AI-assisted draft; no guilt finding or suspect attribution.','Legal catalogue requires current official-source verification.','Evidence IDs must be checked against original files and custody records.'],human_review_status:'not_reviewed'};caseReport=await api(`/api/report-studio/${selected}/draft`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});$('rsStatus').textContent=`Draft created: ${caseReport.report_id} · Version ${caseReport.version} · Awaiting human review.`;$('rsPreview').textContent=JSON.stringify(caseReport,null,2);toast('Detailed case report draft generated.')}catch(e){toast(e.message);$('rsStatus').textContent=e.message}}
+function downloadCasePdf(){if(!selected)return toast('Select a case first.');window.open(`/api/report-studio/${selected}/pdf`,'_blank')}
+async function downloadCaseJson(){if(!selected)return toast('Select a case first.');try{let j=await api(`/api/report-studio/${selected}/latest`);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:'application/json'}));a.download=`${j.report_id}.json`;a.click();URL.revokeObjectURL(a.href)}catch(e){toast(e.message)}}
+loadLegalLibrary().catch(()=>{});load().catch(e=>toast(e.message));
+</script></body></html>
